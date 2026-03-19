@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The GTM Shift: From Headcount to Systems</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    display: flex; justify-content: center; align-items: center;
+    min-height: 100vh; background: #080808;
+    font-family: 'Inter', -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .infographic {
+    width: 1080px; height: 1350px; background: #0B1120;
+    background-image:
+      radial-gradient(ellipse at 15% 0%, rgba(180,60,70,0.03) 0%, transparent 50%),
+      radial-gradient(ellipse at 85% 100%, rgba(0,180,140,0.03) 0%, transparent 50%);
+    color: #fff; display: flex; flex-direction: column; overflow: hidden;
+  }
+
+  /* ═══ HEADER ═══ */
+  .header { padding: 32px 56px 20px; text-align: center; }
+  .hook-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(220,60,60,0.07); border: 1px solid rgba(220,60,60,0.16);
+    border-radius: 100px; padding: 6px 18px;
+    font-size: 10.5px; font-weight: 700; color: #DC3C3C;
+    letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 12px;
+    transition: all 0.3s ease;
+  }
+  .hook-pill:hover { background: rgba(220,60,60,0.12); border-color: rgba(220,60,60,0.3); transform: scale(1.02); }
+  .hook-pill .dot { width: 5px; height: 5px; background: #DC3C3C; border-radius: 50%; }
+  .header h1 { font-size: 38px; font-weight: 900; line-height: 1.1; letter-spacing: -1.2px; }
+  .header h1 .accent-red { color: #DC3C3C; }
+  .header h1 .accent-green { color: #00C08B; }
+  .header-sub { font-size: 13px; font-weight: 400; color: rgba(255,255,255,0.35); margin-top: 8px; }
+  .header-rule { width: 44px; height: 2px; background: linear-gradient(90deg, #DC3C3C, #00C08B); margin: 12px auto 0; border-radius: 1px; }
+
+  /* ═══ SECTION DIVIDER ═══ */
+  .section-label { display: flex; align-items: center; gap: 10px; padding: 0 40px; margin-bottom: 8px; }
+  .section-num { font-size: 9px; font-weight: 800; color: rgba(255,255,255,0.15); letter-spacing: 2px; }
+  .section-line { flex: 1; height: 1px; background: rgba(255,255,255,0.05); }
+  .section-title { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 2.5px; color: rgba(255,255,255,0.25); }
+
+  /* ═══ BRAND EMBLEMS ═══ */
+  .emblem {
+    width: 22px; height: 22px; border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px; font-weight: 800; flex-shrink: 0;
+    transition: all 0.25s ease;
+  }
+  .emblem-red { background: rgba(220,60,60,0.1); color: rgba(220,60,60,0.6); border: 1px solid rgba(220,60,60,0.15); }
+  .emblem-green { background: rgba(0,192,139,0.1); color: rgba(0,192,139,0.6); border: 1px solid rgba(0,192,139,0.15); }
+  .emblem-zi { background: rgba(234,27,21,0.12); color: #EA1B15; border: 1px solid rgba(234,27,21,0.2); }
+  .emblem-orum { background: rgba(255,222,89,0.1); color: #FFDE59; border: 1px solid rgba(255,222,89,0.2); }
+  .emblem-sl { background: rgba(180,214,37,0.1); color: #B4D625; border: 1px solid rgba(180,214,37,0.2); }
+  .emblem-meta { background: rgba(24,119,242,0.08); color: rgba(24,119,242,0.7); border: 1px solid rgba(24,119,242,0.15); }
+  .emblem-google { background: rgba(66,133,244,0.08); color: #4285F4; border: 1px solid rgba(66,133,244,0.15); font-size: 11px; }
+  .emblem-seo { background: rgba(46,125,50,0.12); color: #4CAF50; border: 1px solid rgba(46,125,50,0.2); }
+  .emblem-listkit { background: rgba(42,141,255,0.18); color: #2A8DFF; border: 1px solid rgba(42,141,255,0.3); font-weight: 900; }
+
+  /* ═══ COST COMPARISON ═══ */
+  .comparison { display: flex; padding: 0 28px; gap: 14px; margin-bottom: 8px; position: relative; }
+  .vs-badge {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 36px; height: 36px; background: #0B1120;
+    border: 1.5px solid rgba(255,255,255,0.07); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px; font-weight: 900; color: rgba(255,255,255,0.25);
+    letter-spacing: 1px; z-index: 10; box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+  }
+  .panel {
+    flex: 1; border-radius: 12px; padding: 14px 14px 12px;
+    display: flex; flex-direction: column; position: relative; overflow: hidden;
+    transition: all 0.3s ease;
+  }
+  .panel:hover { transform: translateY(-2px); }
+  .panel::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2.5px; border-radius: 12px 12px 0 0; }
+  .panel-old { background: rgba(220,60,60,0.035); border: 1px solid rgba(220,60,60,0.09); }
+  .panel-old::before { background: linear-gradient(90deg, #DC3C3C, rgba(220,60,60,0.2)); }
+  .panel-old:hover { border-color: rgba(220,60,60,0.15); box-shadow: 0 8px 32px rgba(220,60,60,0.08); }
+  .panel-new { background: rgba(0,192,139,0.035); border: 1px solid rgba(0,192,139,0.09); }
+  .panel-new::before { background: linear-gradient(90deg, rgba(0,192,139,0.2), #00C08B); }
+  .panel-new:hover { border-color: rgba(0,192,139,0.15); box-shadow: 0 8px 32px rgba(0,192,139,0.08); }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .panel-badge { font-size: 9px; font-weight: 800; padding: 3px 10px; border-radius: 4px; letter-spacing: 1.5px; }
+  .panel-old .panel-badge { background: rgba(220,60,60,0.1); color: #DC3C3C; border: 1px solid rgba(220,60,60,0.18); }
+  .panel-new .panel-badge { background: rgba(0,192,139,0.1); color: #00C08B; border: 1px solid rgba(0,192,139,0.18); }
+  .panel-title { font-size: 16px; font-weight: 800; }
+  .panel-old .panel-title { color: #DC3C3C; }
+  .panel-new .panel-title { color: #00C08B; }
+  .cost-row {
+    display: flex; align-items: center; padding: 4px 6px; gap: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.02); border-radius: 6px;
+    transition: all 0.2s ease; margin: 0 -6px;
+  }
+  .cost-row:last-child { border-bottom: none; }
+  .cost-row:hover { background: rgba(255,255,255,0.02); }
+  .cost-row:hover .emblem { transform: scale(1.15); }
+  .cost-info { flex: 1; min-width: 0; text-align: left; }
+  .cost-name { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.8); line-height: 1.2; }
+  .cost-desc { font-size: 8.5px; font-weight: 400; color: rgba(255,255,255,0.22); line-height: 1.2; margin-top: 1px; }
+  .cost-amount { font-size: 11px; font-weight: 800; flex-shrink: 0; }
+  .panel-old .cost-amount { color: rgba(220,60,60,0.6); }
+  .panel-new .cost-amount { color: rgba(0,192,139,0.6); }
+  .total-bar { border-radius: 8px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+  .panel-old .total-bar { background: rgba(220,60,60,0.07); border: 1px solid rgba(220,60,60,0.12); }
+  .panel-new .total-bar { background: rgba(0,192,139,0.07); border: 1px solid rgba(0,192,139,0.12); }
+  .total-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: rgba(255,255,255,0.3); }
+  .total-figure { font-size: 22px; font-weight: 900; letter-spacing: -0.5px; }
+  .panel-old .total-figure { color: #DC3C3C; }
+  .panel-new .total-figure { color: #00C08B; }
+  .total-note { font-size: 8.5px; font-weight: 500; color: rgba(255,255,255,0.2); text-align: right; margin-top: 1px; }
+
+  /* ═══ CONNECTOR ═══ */
+  .connector { display: flex; justify-content: center; padding: 4px 0; }
+
+  /* ═══ FLOW DIAGRAM ═══ */
+  .flow-section { padding: 0 28px; margin-bottom: 6px; }
+  .flow-diagram { border-radius: 12px; padding: 16px 16px 12px; background: rgba(0,192,139,0.015); border: 1px solid rgba(0,192,139,0.06); }
+  .channel-row { display: flex; gap: 8px; margin-bottom: 6px; }
+  .channel-box {
+    flex: 1; border-radius: 8px; padding: 10px 6px 8px; text-align: center;
+    background: rgba(0,192,139,0.035); border: 1px solid rgba(0,192,139,0.08);
+    position: relative; transition: all 0.25s ease; cursor: default;
+  }
+  .channel-box:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.2); background: rgba(0,192,139,0.06); }
+  .channel-box.listkit-highlight {
+    background: rgba(42,141,255,0.1); border: 2px solid rgba(42,141,255,0.4);
+    box-shadow: 0 0 24px rgba(42,141,255,0.15), 0 0 48px rgba(42,141,255,0.06);
+  }
+  .channel-box.listkit-highlight:hover { transform: translateY(-4px); box-shadow: 0 0 32px rgba(42,141,255,0.25), 0 8px 24px rgba(0,0,0,0.2); }
+  .listkit-badge {
+    position: absolute; top: -9px; left: 50%; transform: translateX(-50%);
+    background: #2A8DFF; color: #fff;
+    font-size: 7.5px; font-weight: 900; padding: 3px 10px;
+    border-radius: 4px; letter-spacing: 1.5px; text-transform: uppercase;
+    box-shadow: 0 2px 8px rgba(42,141,255,0.4);
+  }
+  .channel-emblem {
+    width: 28px; height: 28px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; margin: 0 auto 4px;
+    transition: all 0.25s ease;
+  }
+  .channel-box:hover .channel-emblem { transform: scale(1.1); }
+  .channel-name { font-size: 9px; font-weight: 700; color: rgba(255,255,255,0.65); }
+  .channel-sub { font-size: 8px; font-weight: 500; color: rgba(0,192,139,0.4); margin-top: 2px; }
+  .flow-arrows { display: flex; justify-content: center; padding: 2px 0; }
+
+  /* Oversight */
+  .oversight-bar {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 7px 16px; margin: 3px 0 6px; border-radius: 8px;
+    background: rgba(0,192,139,0.04); border: 1px dashed rgba(0,192,139,0.12);
+    transition: all 0.25s ease;
+  }
+  .oversight-bar:hover { background: rgba(0,192,139,0.06); border-color: rgba(0,192,139,0.2); }
+  .nerd-icon {
+    width: 22px; height: 22px; border-radius: 6px;
+    background: rgba(0,192,139,0.1); border: 1px solid rgba(0,192,139,0.2);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .oversight-label { font-size: 9px; font-weight: 700; color: rgba(0,192,139,0.5); text-transform: uppercase; letter-spacing: 1.5px; }
+  .oversight-desc { font-size: 8.5px; font-weight: 500; color: rgba(255,255,255,0.3); }
+
+  /* Triage */
+  .triage-row { display: flex; gap: 10px; margin-bottom: 6px; }
+  .triage-box {
+    flex: 1; border-radius: 8px; padding: 8px 12px;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    background: rgba(0,192,139,0.06); border: 1px solid rgba(0,192,139,0.12);
+    transition: all 0.25s ease;
+  }
+  .triage-box:hover { background: rgba(0,192,139,0.09); transform: translateY(-1px); }
+  .triage-emblem {
+    width: 26px; height: 26px; border-radius: 7px;
+    background: rgba(0,192,139,0.1); border: 1px solid rgba(0,192,139,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8px; font-weight: 800; color: rgba(0,192,139,0.7); flex-shrink: 0;
+  }
+  .triage-title { font-size: 10px; font-weight: 800; color: #00C08B; text-align: center; }
+  .triage-desc { font-size: 8px; font-weight: 500; color: rgba(255,255,255,0.3); margin-top: 1px; text-align: center; }
+
+  /* AE Row - sophisticated */
+  .ae-row {
+    border-radius: 8px; padding: 10px 16px;
+    background: linear-gradient(90deg, rgba(0,192,139,0.06), rgba(0,192,139,0.02));
+    border: 1px solid rgba(0,192,139,0.12);
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: all 0.25s ease;
+  }
+  .ae-row:hover { background: linear-gradient(90deg, rgba(0,192,139,0.1), rgba(0,192,139,0.04)); border-color: rgba(0,192,139,0.2); }
+  .ae-cards { display: flex; gap: 6px; }
+  .ae-card {
+    width: 40px; padding: 6px 4px; border-radius: 6px;
+    background: rgba(0,192,139,0.06); border: 1px solid rgba(0,192,139,0.12);
+    text-align: center; transition: all 0.2s ease;
+  }
+  .ae-card:hover { transform: translateY(-2px); background: rgba(0,192,139,0.1); border-color: rgba(0,192,139,0.25); }
+  .ae-card-icon {
+    width: 20px; height: 20px; border-radius: 50%; margin: 0 auto 3px;
+    background: rgba(0,192,139,0.1); border: 1px solid rgba(0,192,139,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 7px; font-weight: 800; color: rgba(0,192,139,0.6);
+  }
+  .ae-card-label { font-size: 6.5px; font-weight: 700; color: rgba(0,192,139,0.5); text-transform: uppercase; letter-spacing: 0.5px; }
+  .ae-text { font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.6); text-align: center; }
+  .ae-text strong { color: #00C08B; font-weight: 800; }
+
+  /* ═══ OUTCOMES ═══ */
+  .outcomes { padding: 0 28px; margin-bottom: 6px; }
+  .outcomes-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .outcome-card {
+    border-radius: 8px; padding: 12px 8px 10px; text-align: center;
+    background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05);
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    transition: all 0.25s ease; cursor: default; position: relative;
+  }
+  .outcome-card:hover { transform: translateY(-3px); background: rgba(0,192,139,0.04); border-color: rgba(0,192,139,0.12); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+  .outcome-num { font-size: 26px; font-weight: 900; color: #00C08B; line-height: 1; letter-spacing: -0.5px; }
+  .outcome-label { font-size: 8px; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.3; }
+  /* Source tooltip on hover */
+  .outcome-source {
+    font-size: 7.5px; font-weight: 600; color: rgba(0,192,139,0.5);
+    opacity: 0; max-height: 0; overflow: hidden;
+    transition: all 0.3s ease; margin-top: 0; line-height: 1.3;
+  }
+  .outcome-card:hover .outcome-source { opacity: 1; max-height: 30px; margin-top: 3px; }
+
+  /* ═══ COMPARISON TABLE ═══ */
+  .compare-table { margin: 0 28px 6px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); }
+  .ct-header { display: flex; background: rgba(255,255,255,0.025); border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .ct-header div { padding: 6px 14px; font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.25); }
+  .ct-header .ct-metric { flex: 2.2; }
+  .ct-header .ct-old { flex: 1.4; text-align: center; color: rgba(220,60,60,0.45); }
+  .ct-header .ct-new { flex: 1.4; text-align: center; color: rgba(0,192,139,0.45); }
+  .ct-row { display: flex; border-bottom: 1px solid rgba(255,255,255,0.02); transition: all 0.2s ease; }
+  .ct-row:last-child { border-bottom: none; }
+  .ct-row:nth-child(even) { background: rgba(255,255,255,0.01); }
+  .ct-row:hover { background: rgba(255,255,255,0.025); }
+  .ct-row div { padding: 5px 14px; font-size: 10px; }
+  .ct-row .ct-metric { flex: 2.2; color: rgba(255,255,255,0.4); font-weight: 500; }
+  .ct-row .ct-old { flex: 1.4; text-align: center; color: #DC3C3C; font-weight: 700; }
+  .ct-row .ct-new { flex: 1.4; text-align: center; color: #00C08B; font-weight: 700; }
+
+  /* ═══ QUOTE ═══ */
+  .quote-section {
+    margin: 0 28px 6px; padding: 10px 20px; border-radius: 10px;
+    background: rgba(255,255,255,0.015); border: 1px solid rgba(255,255,255,0.035);
+    border-left: 2.5px solid rgba(255,255,255,0.08);
+    display: flex; gap: 14px; align-items: center;
+    transition: all 0.25s ease;
+  }
+  .quote-section:hover { background: rgba(255,255,255,0.025); border-left-color: rgba(255,255,255,0.15); }
+  .quote-mark { font-size: 24px; font-weight: 900; color: rgba(255,255,255,0.05); line-height: 1; flex-shrink: 0; }
+  .quote-text { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.45); font-style: italic; line-height: 1.5; }
+  .quote-attr { font-size: 8.5px; font-weight: 700; color: rgba(255,255,255,0.2); margin-top: 2px; }
+
+  /* ═══ FOOTER ═══ */
+  .footer {
+    margin-top: auto; padding: 12px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.035);
+  }
+  .footer-cta { font-size: 14px; font-weight: 800; color: #fff; letter-spacing: -0.2px; }
+  .footer-meta { text-align: right; }
+  .footer-author { font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.25); letter-spacing: 1px; }
+  .footer-sources { font-size: 7px; font-weight: 500; color: rgba(255,255,255,0.12); margin-top: 2px; max-width: 420px; }
+</style>
+</head>
+<body>
+  <div class="infographic">
+
+    <div class="header">
+      <div class="hook-pill"><span class="dot"></span> 36% of B2B companies cut SDR teams in 2025 (Emergence Capital, n=560)</div>
+      <h1>From <span class="accent-red">Headcount</span><br>to <span class="accent-green">Systems</span></h1>
+      <div class="header-sub">The $2M/year go-to-market model is broken. This is what replaces it.</div>
+      <div class="header-rule"></div>
+    </div>
+
+    <!-- 01: COST STRUCTURE -->
+    <div class="section-label">
+      <span class="section-num">01</span><div class="section-line"></div>
+      <span class="section-title">Annual Cost Structure</span><div class="section-line"></div>
+    </div>
+
+    <div class="comparison">
+      <div class="vs-badge">VS</div>
+      <div class="panel panel-old">
+        <div class="panel-head"><div class="panel-badge">2023</div><div class="panel-title">The Old Way</div></div>
+        <div class="cost-row"><div class="emblem emblem-red">10</div><div class="cost-info"><div class="cost-name">10 SDRs (fully loaded)</div><div class="cost-desc">Base + commission + benefits + taxes + overhead</div></div><div class="cost-amount">$1.4-1.5M</div></div>
+        <div class="cost-row"><div class="emblem emblem-red">M</div><div class="cost-info"><div class="cost-name">1 SDR Manager</div><div class="cost-desc">Coaching, hiring, pipeline reporting</div></div><div class="cost-amount">$150K</div></div>
+        <div class="cost-row"><div class="emblem emblem-zi">ZI</div><div class="cost-info"><div class="cost-name">ZoomInfo (Advanced)</div><div class="cost-desc">Contact database, intent data, enrichment</div></div><div class="cost-amount">$24-30K</div></div>
+        <div class="cost-row"><div class="emblem emblem-orum">O</div><div class="cost-info"><div class="cost-name">Orum Power Dialer (10 seats)</div><div class="cost-desc">AI parallel dialer at $250/seat/mo</div></div><div class="cost-amount">$30K</div></div>
+        <div class="cost-row"><div class="emblem emblem-sl">SL</div><div class="cost-info"><div class="cost-name">Salesloft (10 seats)</div><div class="cost-desc">Sequencing + cadences at $150/seat/mo</div></div><div class="cost-amount">$18K</div></div>
+        <div class="cost-row"><div class="emblem emblem-red">5</div><div class="cost-info"><div class="cost-name">5 Account Executives</div><div class="cost-desc">Closers at $150-180K fully loaded each</div></div><div class="cost-amount">$750-900K</div></div>
+        <div class="cost-row"><div class="emblem emblem-red">T</div><div class="cost-info"><div class="cost-name">Turnover replacement</div><div class="cost-desc">40% SDR attrition, $100-150K per departure</div></div><div class="cost-amount">$400-600K</div></div>
+        <div class="total-bar"><div><div class="total-label">Total Annual</div></div><div style="text-align:right"><div class="total-figure">$2.8-3.2M</div><div class="total-note">Full GTM cost including closers</div></div></div>
+      </div>
+
+      <div class="panel panel-new">
+        <div class="panel-head"><div class="panel-badge">2026</div><div class="panel-title">The New Way</div></div>
+        <div class="cost-row"><div class="emblem emblem-listkit">LK</div><div class="cost-info"><div class="cost-name">Cold Email at Scale</div><div class="cost-desc">Platform + domains + mailboxes + data + deliverability</div></div><div class="cost-amount">$80K</div></div>
+        <div class="cost-row"><div class="emblem emblem-meta">f</div><div class="cost-info"><div class="cost-name">Meta Ads (Facebook / Instagram)</div><div class="cost-desc">Paid social lead gen, retargeting, lookalikes</div></div><div class="cost-amount">$36-60K</div></div>
+        <div class="cost-row"><div class="emblem emblem-google">G</div><div class="cost-info"><div class="cost-name">Google Ads (Search + Display)</div><div class="cost-desc">High-intent keyword targeting, PPC</div></div><div class="cost-amount">$84-180K</div></div>
+        <div class="cost-row"><div class="emblem emblem-seo">S</div><div class="cost-info"><div class="cost-name">SEO + Inbound Content</div><div class="cost-desc">Organic traffic, blog, landing pages, link building</div></div><div class="cost-amount">$72-120K</div></div>
+        <div class="cost-row"><div class="emblem emblem-listkit">LK</div><div class="cost-info"><div class="cost-name">1 Cold Caller (dedicated)</div><div class="cost-desc">Lean outbound, working warm leads from channels</div></div><div class="cost-amount">$140-150K</div></div>
+        <div class="cost-row"><div class="emblem emblem-green">+2</div><div class="cost-info"><div class="cost-name">1 GTM Engineer + 1 SDR</div><div class="cost-desc">System builder + inbound qualifier + triage</div></div><div class="cost-amount">$280-350K</div></div>
+        <div class="cost-row"><div class="emblem emblem-green">5</div><div class="cost-info"><div class="cost-name">5 Account Executives</div><div class="cost-desc">Same closers, higher close rate on better leads</div></div><div class="cost-amount">$750-900K</div></div>
+        <div class="total-bar"><div><div class="total-label">Total Annual</div></div><div style="text-align:right"><div class="total-figure">$1.4-1.8M</div><div class="total-note">Full GTM cost including closers</div></div></div>
+      </div>
+    </div>
+
+    <div class="connector"><svg width="2" height="10" viewBox="0 0 2 10"><line x1="1" y1="0" x2="1" y2="10" stroke="rgba(255,255,255,0.06)" stroke-width="1.5" stroke-dasharray="3,3"/></svg></div>
+
+    <!-- 02: FLOW DIAGRAM -->
+    <div class="section-label">
+      <span class="section-num">02</span><div class="section-line"></div>
+      <span class="section-title">How the New GTM Engine Works</span><div class="section-line"></div>
+    </div>
+
+    <div class="flow-section">
+      <div class="flow-diagram">
+        <div class="channel-row">
+          <div class="channel-box listkit-highlight">
+            <div class="listkit-badge">ListKit</div>
+            <div class="channel-emblem" style="background:rgba(42,141,255,0.2);border:1px solid rgba(42,141,255,0.4);color:#2A8DFF;font-weight:900;">CE</div>
+            <div class="channel-name">Cold Email</div>
+            <div class="channel-sub">$80K/yr</div>
+          </div>
+          <div class="channel-box">
+            <div class="channel-emblem" style="background:rgba(24,119,242,0.08);border:1px solid rgba(24,119,242,0.15);color:rgba(24,119,242,0.7);">f</div>
+            <div class="channel-name">Meta Ads</div>
+            <div class="channel-sub">$36-60K/yr</div>
+          </div>
+          <div class="channel-box">
+            <div class="channel-emblem" style="background:rgba(66,133,244,0.08);border:1px solid rgba(66,133,244,0.15);color:#4285F4;font-size:13px;">G</div>
+            <div class="channel-name">Google Ads</div>
+            <div class="channel-sub">$84-180K/yr</div>
+          </div>
+          <div class="channel-box">
+            <div class="channel-emblem" style="background:rgba(46,125,50,0.12);border:1px solid rgba(46,125,50,0.2);color:#4CAF50;">S</div>
+            <div class="channel-name">SEO</div>
+            <div class="channel-sub">$72-120K/yr</div>
+          </div>
+          <div class="channel-box listkit-highlight">
+            <div class="listkit-badge">ListKit</div>
+            <div class="channel-emblem" style="background:rgba(42,141,255,0.2);border:1px solid rgba(42,141,255,0.4);color:#2A8DFF;font-weight:900;">CC</div>
+            <div class="channel-name">Cold Calling</div>
+            <div class="channel-sub">$140-150K/yr</div>
+          </div>
+        </div>
+
+        <div class="flow-arrows">
+          <svg width="800" height="28" viewBox="0 0 800 28">
+            <line x1="80" y1="2" x2="400" y2="22" stroke="rgba(0,192,139,0.06)" stroke-width="6"/>
+            <line x1="240" y1="2" x2="400" y2="22" stroke="rgba(0,192,139,0.06)" stroke-width="6"/>
+            <line x1="400" y1="2" x2="400" y2="22" stroke="rgba(0,192,139,0.08)" stroke-width="6"/>
+            <line x1="560" y1="2" x2="400" y2="22" stroke="rgba(0,192,139,0.06)" stroke-width="6"/>
+            <line x1="720" y1="2" x2="400" y2="22" stroke="rgba(0,192,139,0.06)" stroke-width="6"/>
+            <line x1="80" y1="2" x2="400" y2="22" stroke="rgba(0,192,139,0.2)" stroke-width="1.5"/>
+            <line x1="240" y1="2" x2="400" y2="22" stroke="rgba(0,192,139,0.2)" stroke-width="1.5"/>
+            <line x1="400" y1="2" x2="400" y2="22" stroke="rgba(0,192,139,0.3)" stroke-width="2"/>
+            <line x1="560" y1="2" x2="400" y2="22" stroke="rgba(0,192,139,0.2)" stroke-width="1.5"/>
+            <line x1="720" y1="2" x2="400" y2="22" stroke="rgba(0,192,139,0.2)" stroke-width="1.5"/>
+            <circle cx="400" cy="22" r="4" fill="rgba(0,192,139,0.35)"/>
+            <circle cx="400" cy="22" r="2" fill="rgba(0,192,139,0.6)"/>
+          </svg>
+        </div>
+
+        <div class="oversight-bar">
+          <div class="nerd-icon">
+            <svg width="14" height="14" viewBox="0 0 16 16">
+              <circle cx="5" cy="7" r="3" fill="none" stroke="rgba(0,192,139,0.6)" stroke-width="1.2"/>
+              <circle cx="11" cy="7" r="3" fill="none" stroke="rgba(0,192,139,0.6)" stroke-width="1.2"/>
+              <line x1="8" y1="7" x2="8" y2="7" stroke="rgba(0,192,139,0.6)" stroke-width="1.2"/>
+              <line x1="2" y1="7" x2="1" y2="6" stroke="rgba(0,192,139,0.6)" stroke-width="1.2" stroke-linecap="round"/>
+              <line x1="14" y1="7" x2="15" y2="6" stroke="rgba(0,192,139,0.6)" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="oversight-label">GTM Engineer</div>
+          <div class="oversight-desc">Oversees all systems, optimizes channels, manages pipeline flow</div>
+        </div>
+
+        <div class="triage-row">
+          <div class="triage-box">
+            <div class="triage-emblem">SDR</div>
+            <div><div class="triage-title">SDR Triage</div><div class="triage-desc">Qualifies inbound, routes to the right AE</div></div>
+          </div>
+        </div>
+
+        <div class="flow-arrows">
+          <svg width="800" height="14" viewBox="0 0 800 14">
+            <line x1="400" y1="0" x2="400" y2="10" stroke="rgba(0,192,139,0.08)" stroke-width="8"/>
+            <line x1="400" y1="0" x2="400" y2="10" stroke="rgba(0,192,139,0.25)" stroke-width="2"/>
+            <polygon points="394,9 406,9 400,14" fill="rgba(0,192,139,0.3)"/>
+          </svg>
+        </div>
+
+        <div class="ae-row">
+          <div class="ae-cards">
+            <div class="ae-card"><div class="ae-card-icon">AE</div><div class="ae-card-label">Close</div></div>
+            <div class="ae-card"><div class="ae-card-icon">AE</div><div class="ae-card-label">Close</div></div>
+            <div class="ae-card"><div class="ae-card-icon">AE</div><div class="ae-card-label">Close</div></div>
+            <div class="ae-card"><div class="ae-card-icon">AE</div><div class="ae-card-label">Close</div></div>
+            <div class="ae-card"><div class="ae-card-icon">AE</div><div class="ae-card-label">Close</div></div>
+          </div>
+          <div class="ae-text"><strong>5 Account Executives</strong> closing pre-qualified, high-intent deals</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector"><svg width="2" height="8" viewBox="0 0 2 8"><line x1="1" y1="0" x2="1" y2="8" stroke="rgba(255,255,255,0.06)" stroke-width="1.5" stroke-dasharray="3,3"/></svg></div>
+
+    <!-- 03: OUTCOMES -->
+    <div class="section-label">
+      <span class="section-num">03</span><div class="section-line"></div>
+      <span class="section-title">Measured Outcomes</span><div class="section-line"></div>
+    </div>
+
+    <div class="outcomes">
+      <div class="outcomes-grid">
+        <div class="outcome-card">
+          <div class="outcome-num">$900</div>
+          <div class="outcome-label">Blended<br>Inbound CAC</div>
+          <div class="outcome-source">vs $1,980 outbound<br>Phoenix Strategy Group, n=939</div>
+        </div>
+        <div class="outcome-card">
+          <div class="outcome-num">8.6x</div>
+          <div class="outcome-label">Higher<br>Close Rate</div>
+          <div class="outcome-source">14.6% inbound vs 1.7% outbound<br>First Page Sage</div>
+        </div>
+        <div class="outcome-card">
+          <div class="outcome-num">3x</div>
+          <div class="outcome-label">Revenue<br>Per AE</div>
+          <div class="outcome-source">Kyle Norton, CRO<br>Owner.com</div>
+        </div>
+        <div class="outcome-card">
+          <div class="outcome-num">~0%</div>
+          <div class="outcome-label">Pipeline<br>Turnover Risk</div>
+          <div class="outcome-source">Systems run 24/7.<br>No ramp. No rebuild.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04: HEAD-TO-HEAD -->
+    <div class="section-label">
+      <span class="section-num">04</span><div class="section-line"></div>
+      <span class="section-title">Head-to-Head Performance</span><div class="section-line"></div>
+    </div>
+
+    <div class="compare-table">
+      <div class="ct-header"><div class="ct-metric">Metric</div><div class="ct-old">Old Model</div><div class="ct-new">New Model</div></div>
+      <div class="ct-row"><div class="ct-metric">Customer acquisition cost (CAC)</div><div class="ct-old">$1,980</div><div class="ct-new">$900</div></div>
+      <div class="ct-row"><div class="ct-metric">Lead-to-customer close rate</div><div class="ct-old">1.7% (outbound)</div><div class="ct-new">14.6% (inbound)</div></div>
+      <div class="ct-row"><div class="ct-metric">Cost per qualified meeting</div><div class="ct-old">$500-1,150</div><div class="ct-new">$100-400</div></div>
+      <div class="ct-row"><div class="ct-metric">Revenue per dial (at $30K ACV)</div><div class="ct-old">$34-100</div><div class="ct-new">N/A (multi-channel)</div></div>
+      <div class="ct-row"><div class="ct-metric">Annual SDR turnover</div><div class="ct-old">40% every year</div><div class="ct-new">Near-zero (systems)</div></div>
+      <div class="ct-row"><div class="ct-metric">Time to generate pipeline</div><div class="ct-old">3-6 months (ramp)</div><div class="ct-new">Weeks (systems)</div></div>
+      <div class="ct-row"><div class="ct-metric">Scalability without headcount</div><div class="ct-old">Impossible</div><div class="ct-new">Built-in</div></div>
+    </div>
+
+    <div class="quote-section">
+      <div class="quote-mark">"</div>
+      <div class="quote-content">
+        <div class="quote-text">I reduced it from 9,000 heads to about 5,000, because I need less heads. We now have an agentic team calling back every person that contacts us.</div>
+        <div class="quote-attr">Marc Benioff, CEO of Salesforce (The Logan Bartlett Show, Sept 2025)</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="footer-cta">The future of GTM is systems, not seats.</div>
+      <div class="footer-meta">
+        <div class="footer-author">Henry Williams</div>
+        <div class="footer-sources">Sources: Emergence Capital (n=560), First Page Sage, Phoenix Strategy Group (n=939), Owner.com, CNBC/Salesforce, SalesHive, Martal, Bridge Group, Cognism, WordStream</div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
